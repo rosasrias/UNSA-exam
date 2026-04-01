@@ -1,0 +1,48 @@
+\pregunta
+Halle la suma de las cifras de un número de $4$ cifras
+divisible entre $147$, tal que sea un cuadrado perfecto
+que termine en $9$.
+
+\begin{alternativas}
+    \item 25
+    \item 28
+    \item 27
+    \item 21
+    \item 29
+\end{alternativas}
+
+\begin{sol}
+    \begin{desarrollo}
+        \item Un cuadrado perfecto que termina en $9$ implica que su raíz cuadrada termina en $3$ o en $7$ (pues $3^2=9$, $7^2=49$).
+        \item El número es de $4$ cifras, por lo tanto su raíz está entre $\sqrt{1000}\approx 31,6$ y $\sqrt{9999}\approx 99,9$; es decir, entre $32$ y $99$.
+        \item Factorizamos $147$:
+        \[
+            147 = 3 \cdot 7^2
+        \]
+        Al ser el número un cuadrado perfecto y divisible por $147$, debe contener los factores primos con exponentes pares. La mínima expresión que cumple es:
+        \[
+            3^2 \cdot 7^2 = 441 = 21^2
+        \]
+        Por tanto, el número buscado es de la forma $441 \cdot k^2$, donde $k$ es un entero positivo.
+        \item Condición de $4$ cifras:
+        \[
+            1000 \le 441 k^2 \le 9999 \quad\Rightarrow\quad k^2 \le \frac{9999}{441} \approx 22,68 \quad\text{y}\quad k^2 \ge \frac{1000}{441} \approx 2,27
+        \]
+        Luego $k^2$ puede ser $4, 9, 16$ (también $25$ sería $25>22,68$, no). Es decir, $k=2,3,4$.
+        \item Además el número debe terminar en $9$. Como $441$ termina en $1$, necesitamos que $k^2$ termine en $9$ (pues $1 \cdot 9 = 9$). De los posibles $k$: $2^2=4$, $3^2=9$, $4^2=16$; solo $k=3$ da $k^2$ terminado en $9$.
+        \item Entonces el número es:
+        \[
+            441 \cdot 9 = 3969
+        \]
+        Verificamos: $3969$ es de $4$ cifras, termina en $9$, es divisible entre $147$ ($147 \times 27 = 3969$) y es cuadrado perfecto ($63^2=3969$).
+        \item Suma de sus cifras:
+        \[
+            3 + 9 + 6 + 9 = 27
+        \]
+    \end{desarrollo}
+
+    Por tanto, la suma de las cifras es $\boxed{27}$.
+
+    \textbf{Respuesta: C}
+
+\end{sol}

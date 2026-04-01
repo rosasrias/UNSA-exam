@@ -1,0 +1,53 @@
+\newpage
+\pregunta
+
+Después de prestar un capital por $3$ años se obtiene un monto igual
+al triple del capital prestado. Al prestar $4\,800$ soles a la misma
+tasa de interés simple por un año y 3 meses. ¿Cuál será el monto obtenido?
+\begin{alternativas}
+    \item $8\,720$ soles
+    \item $8\,220$ soles
+    \item $8\,500$ soles
+    \item $8\,800$ soles
+    \item $9\,250$ soles
+\end{alternativas}
+
+\begin{sol}
+    \begin{desarrollo}
+        \item Aplicamos la fórmula del monto en interés simple:
+        \begin{mybox}{Fórmula del monto a interés simple}{interes_simple}
+            \begin{align}
+                M = C \cdot (1 + r \cdot t)
+            \end{align}
+        \end{mybox}
+        donde \(M\) es el monto, \(C\) el capital, \(r\) la tasa de interés anual (en forma decimal) y \(t\) el tiempo en años.
+
+        \item Con los datos del primer préstamo: \(C\), \(t=3\) años, \(M=3C\). Sustituimos:
+        \[
+            3C = C \cdot (1 + r \cdot 3)
+        \]
+        Dividiendo entre \(C\) (supuesto \(C>0\)):
+        \[
+            3 = 1 + 3r \quad\Rightarrow\quad 3r = 2 \quad\Rightarrow\quad r = \frac{2}{3}
+        \]
+        La tasa de interés anual es \(\frac{2}{3}\) (aproximadamente \(66,\overline{6}\%\)).
+
+        \item Para el segundo préstamo: capital \(C_2 = 4800\) soles, tiempo \(t = 1\text{ año }3\text{ meses} = 1 + \frac{3}{12} = 1,\!25 = \frac{5}{4}\) años, misma tasa \(r = \frac{2}{3}\).
+
+        \item Calculamos el monto:
+        \begin{align*}
+            M_2 & = 4800 \cdot \left(1 + \frac{2}{3} \cdot \frac{5}{4}\right) \\
+            M_2 & = 4800 \cdot \left(1 + \frac{10}{12}\right)                 \\
+            M_2 & = 4800 \cdot \left(1 + \frac{5}{6}\right)                   \\
+            M_2 & = 4800 \cdot \frac{11}{6}                                   \\
+            M_2 & = \frac{4800}{6} \cdot 11                                   \\
+            M_2 & = 800 \cdot 11                                              \\
+            M_2 & = 8800
+        \end{align*}
+    \end{desarrollo}
+
+    Por tanto, el monto obtenido es \(\boxed{8800\text{ soles}}\).
+
+    \textbf{Respuesta: D}
+
+\end{sol}

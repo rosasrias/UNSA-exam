@@ -1,0 +1,63 @@
+\pregunta
+
+La edad de Luis en el año 2006 coincidió con la suma
+de las cifras del número $ M = 90 \cdot 2^n$. Si el
+número $M$ tiene 6 divisores menos que $7\, 200$, ¿Cuántos
+años tuvo Luis en el año 2025?
+
+\begin{alternativas}
+    \item 40
+    \item 39
+    \item 38
+    \item 37
+    \item 36
+\end{alternativas}
+
+\begin{sol}
+    \begin{desarrollo}
+        \begin{mybox}{Cantidad de divisores de un número}{divisores}
+            Si \(N = p_1^{\,a_1} \cdot p_2^{\,a_2} \cdot \ldots \cdot p_k^{\,a_k}\) (con \(p_i\) primos distintos), entonces el número de divisores positivos de \(N\) es:
+            \[
+                d(N) = (a_1 + 1)(a_2 + 1)\cdots(a_k + 1)
+            \]
+        \end{mybox}
+        \item Factorizamos \(7200\) para hallar su cantidad de divisores:
+        \[
+            7200 = 72 \times 100 = (2^3 \cdot 3^2) \cdot (2^2 \cdot 5^2) = 2^{5} \cdot 3^{2} \cdot 5^{2}
+        \]
+        \[
+            d(7200) = (5+1)(2+1)(2+1) = 6 \cdot 3 \cdot 3 = 54
+        \]
+        Por tanto, \(M\) tiene \(54 - 6 = 48\) divisores.
+
+        \item Factorizamos \(M\):
+        \[
+            M = 90 \cdot 2^n = (2 \cdot 3^2 \cdot 5) \cdot 2^n = 2^{n+1} \cdot 3^{2} \cdot 5^{1}
+        \]
+        La cantidad de divisores de \(M\) es:
+        \[
+            d(M) = (n+1+1) \cdot (2+1) \cdot (1+1) = (n+2) \cdot 3 \cdot 2 = 6(n+2)
+        \]
+
+        \item Igualamos al valor obtenido:
+        \[
+            6(n+2) = 48 \quad\Rightarrow\quad n+2 = 8 \quad\Rightarrow\quad n = 6
+        \]
+
+        \item Calculamos \(M\):
+        \[
+            M = 90 \cdot 2^{6} = 90 \cdot 64 = 5760
+        \]
+        Suma de sus cifras: \(5+7+6+0 = 18\). Esta es la edad de Luis en el año 2006.
+
+        \item En el año 2025 habrán transcurrido \(2025-2006 = 19\) años, por lo que su edad será:
+        \[
+            18 + 19 = 37
+        \]
+    \end{desarrollo}
+
+    Por tanto, Luis tuvo \(\boxed{37}\) años en el año 2025.
+
+    \textbf{Respuesta: D}
+
+\end{sol}

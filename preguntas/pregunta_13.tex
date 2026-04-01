@@ -1,0 +1,94 @@
+\newpage
+\pregunta
+En un triángulo rectángulo $ABC$ $(\measuredangle B = 90^{\circ})$,
+$D$ es punto de $\overline{BC}$ y $E$ es punto medio de $\overline{AC}$.
+Se cumple que $AD = AE$ y $\measuredangle DAC = 2 (\measuredangle BAD)$.
+Halle $DE$ sabiendo que $BD = 3 \sqrt{2}$.
+
+\begin{alternativas}
+    \item 6
+    \item $a \sqrt{2}$
+    \item $9 \sqrt{2}$
+    \item $6 \sqrt{2}$
+    \item $3 \sqrt{2}$
+\end{alternativas}
+
+\begin{sol}
+    \textbf{Construcción geométrica.}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.9, angle radius=0.7cm]
+            % Coordenadas exactas según las condiciones:
+            % Se obtienen de: θ ≈ 20.7°, R = 12, BD = 3√2 ≈ 4.24
+            \coordinate (B) at (0,0);
+            \coordinate (A) at (11.23,0);    % AB = 2R·cos3θ ≈ 11.23
+            \coordinate (C) at (0,21.21);    % BC = 2R·sen3θ ≈ 21.21
+            \coordinate (D) at (0,4.24);     % BD = 3√2 ≈ 4.24
+            \coordinate (E) at (5.615,10.605); % punto medio de AC
+
+            % Dibujo del triángulo y segmentos
+            \draw[thick] (A) -- (B) -- (C) -- cycle;
+            \draw (A) -- (D);
+            \draw (D) -- (E);
+            \draw (B) -- (E);
+            \draw[dashed] (A) -- (E);   % para mostrar que AE es parte de AC
+
+            % Ángulo recto en B
+            \draw ($(B)+(0.4,0)$) -- ($(B)+(0.4,0.4)$) -- ($(B)+(0,0.4)$);
+
+            % Etiquetas
+            \node[below left] at (B) {$B$};
+            \node[below right] at (A) {$A$};
+            \node[above left] at (C) {$C$};
+            \node[right] at (D) {$D$};
+            \node[above] at (E) {$E$};
+
+            % Ángulos
+            \pic[draw, "$\theta$", angle eccentricity=1.3] {angle = B--A--D};
+            \pic[draw, "$2\theta$", angle eccentricity=1.3] {angle = D--A--C};
+
+            % Marcas de igualdad de segmentos
+            \draw[thick] ($(A)!0.3!(D)$) -- ($(A)!0.5!(D)$);
+            \draw[thick] ($(A)!0.3!(E)$) -- ($(A)!0.5!(E)$);
+            \draw[thick] ($(E)!0.3!(C)$) -- ($(E)!0.5!(C)$);
+        \end{tikzpicture}
+    \end{center}
+
+    \subsection*{Análisis geométrico}
+    \begin{enumerate}[label=\textbf{Paso \arabic*:}, leftmargin=*]
+        \item \textbf{Propiedad del triángulo rectángulo.}
+              En $\triangle ABC$, $\angle B = 90^\circ$ y $E$ es el punto medio de la hipotenusa $AC$. Por tanto, $E$ es el circuncentro, luego
+              \[
+                  AE = BE = CE.
+              \]
+              La condición $AD = AE$ implica $AD = AE = CE$.
+
+        \item \textbf{Ángulos.}
+              Sea $\theta = \angle BAD$. Por dato, $\angle DAC = 2\theta$, así que $\angle BAC = 3\theta$.
+
+        \item \textbf{Identificación de triángulos isósceles.}
+              En $\triangle ADE$, tenemos $AD = AE$, por lo tanto es isósceles con vértice en $A$ y ángulo en el vértice $\angle DAE = 2\theta$. Consecuentemente,
+              \[
+                  DE = 2 \cdot AD \cdot \sen\theta. \tag{1}
+              \]
+
+        \item \textbf{Relación en el triángulo rectángulo $ABD$.}
+              En $\triangle ABD$, $\angle ABD = 90^\circ$ y $\angle BAD = \theta$. Por definición de seno:
+              \[
+                  BD = AD \cdot \sen\theta. \tag{2}
+              \]
+
+        \item \textbf{Conclusión.}
+              Sustituyendo (2) en (1):
+              \[
+                  DE = 2 \cdot (AD \cdot \sen\theta) = 2 \cdot BD.
+              \]
+              Dado que $BD = 3\sqrt{2}$, obtenemos
+              \[
+                  DE = 2 \cdot 3\sqrt{2} = 6\sqrt{2}.
+              \]
+    \end{enumerate}
+
+    \vspace{10pt}
+    Por lo tanto, la longitud pedida es $\boxed{6\sqrt{2}}$, que corresponde a la opción \textbf{D}.
+\end{sol}
+

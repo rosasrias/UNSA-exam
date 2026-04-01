@@ -1,0 +1,77 @@
+\pregunta
+
+Dado que $\sqrt{3} = 1.73205$, halle el valor de $A$:
+
+\[
+    A = \frac {3 \sqrt{2 - \sqrt{3}}} {2 \sqrt{14 - 5 \sqrt{3}} - 2 \sqrt{2}}
+\]
+
+\begin{alternativas}
+    \item 0,57735
+    \item 1,73205
+    \item 0,5338
+    \item 0,8330125
+    \item 0,866025
+\end{alternativas}
+
+\begin{sol}
+    \begin{desarrollo}
+        \item Simplificamos los radicales anidados. Observamos que:
+        \begin{mybox}{Transformación de radicales}{radicales}
+            \[
+                \sqrt{2 - \sqrt{3}} = \frac{\sqrt{3} - 1}{\sqrt{2}}, \qquad
+                \sqrt{14 - 5\sqrt{3}} = \frac{5 - \sqrt{3}}{\sqrt{2}}
+            \]
+        \end{mybox}
+        \emph{Demostración:}
+        \[
+            \left(\frac{\sqrt{3}-1}{\sqrt{2}}\right)^2 = \frac{3 - 2\sqrt{3} + 1}{2} = \frac{4 - 2\sqrt{3}}{2} = 2 - \sqrt{3}.
+        \]
+        \[
+            \left(\frac{5-\sqrt{3}}{\sqrt{2}}\right)^2 = \frac{25 - 10\sqrt{3} + 3}{2} = \frac{28 - 10\sqrt{3}}{2} = 14 - 5\sqrt{3}.
+        \]
+
+        \item Sustituimos en la expresión:
+        \[
+            A = \frac{3 \cdot \frac{\sqrt{3}-1}{\sqrt{2}}}{2 \cdot \frac{5-\sqrt{3}}{\sqrt{2}} - 2\sqrt{2}}
+        \]
+
+        \item Simplificamos el denominador:
+        \[
+            2 \cdot \frac{5-\sqrt{3}}{\sqrt{2}} - 2\sqrt{2} = \frac{2(5-\sqrt{3})}{\sqrt{2}} - 2\sqrt{2} = \frac{2(5-\sqrt{3}) - 2\sqrt{2}\cdot\sqrt{2}}{\sqrt{2}} = \frac{2(5-\sqrt{3}) - 4}{\sqrt{2}}
+        \]
+        \[
+            = \frac{10 - 2\sqrt{3} - 4}{\sqrt{2}} = \frac{6 - 2\sqrt{3}}{\sqrt{2}} = \frac{2(3-\sqrt{3})}{\sqrt{2}}
+        \]
+
+        \item Numerador:
+        \[
+            3 \cdot \frac{\sqrt{3}-1}{\sqrt{2}} = \frac{3(\sqrt{3}-1)}{\sqrt{2}}
+        \]
+
+        \item Entonces:
+        \[
+            A = \frac{\frac{3(\sqrt{3}-1)}{\cancel{\sqrt{2}}}}{\frac{2(3-\sqrt{3})}{\cancel{\sqrt{2}}}} = \frac{3(\sqrt{3}-1)}{2(3-\sqrt{3})}
+        \]
+
+        \item Observamos que \(3-\sqrt{3} = \sqrt{3}(\sqrt{3}-1)\). Luego:
+        \[
+            \frac{\sqrt{3}-1}{3-\sqrt{3}} = \frac{\cancel{\sqrt{3}-1}}{\sqrt{3}\cancel{(\sqrt{3}-1)}} = \frac{1}{\sqrt{3}}
+        \]
+
+        \item Por tanto:
+        \[
+            A = \frac{3}{2} \cdot \frac{1}{\sqrt{3}} = \frac{3}{2\sqrt{3}} = \frac{\sqrt{3}}{2}
+        \]
+
+        \item Sustituimos \(\sqrt{3} = 1.73205\):
+        \[
+            A = \frac{1.73205}{2} = 0.866025
+        \]
+    \end{desarrollo}
+
+    Por tanto, el valor de \(A\) es \(\boxed{0.866025}\).
+
+    \textbf{Respuesta: E}
+
+\end{sol}

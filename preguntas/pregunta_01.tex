@@ -1,0 +1,64 @@
+\pregunta
+Al reducir:
+
+\[
+    A = \seno 9x \cdot \seno 3x + \coseno 8x \cdot \coseno 4x + \seno 5x \cdot \seno x
+\]
+
+Se obtiene:
+
+\begin{alternativas}
+    \item $\coseno 5x$
+    \item $\coseno 2x$
+    \item $\coseno 6x$
+    \item $\coseno 8x$
+    \item $\coseno 4x$
+\end{alternativas}
+
+\begin{sol}
+    Usamos identidades producto a suma:
+
+    \begin{mybox}{Identidades de producto a suma}{prod_suma}
+        \begin{align}
+            \seno A \cdot \seno B     & = \frac{\coseno(A-B) - \coseno(A+B)}{2} \\
+            \coseno A \cdot \coseno B & = \frac{\coseno(A-B) + \coseno(A+B)}{2}
+        \end{align}
+    \end{mybox}
+
+    \begin{desarrollo}
+
+        \item Aplicamos a $\seno 9x \cdot \seno 3x$:
+        \[
+            \frac{\coseno 6x - \coseno 12x}{2}
+        \]
+
+        \item Aplicamos a $\coseno 8x \cdot \coseno 4x$:
+        \[
+            \frac{\coseno 4x + \coseno 12x}{2}
+        \]
+
+        \item Aplicamos a $\seno 5x \cdot \seno x$:
+        \[
+            \frac{\coseno 4x - \coseno 6x}{2}
+        \]
+
+        \item Sumamos:
+        \[
+            A = \frac{\coseno 6x - \coseno 12x + \coseno 4x + \coseno 12x + \coseno 4x - \coseno 6x}{2}
+        \]
+
+        \item Simplificamos:
+        \[
+            \begin{aligned}
+                A & = \frac{\coseno 6x - \coseno 12x + \coseno 4x + \coseno 12x + \coseno 4x - \coseno 6x}{2}                                     \\
+                  & = \frac{\cancel{\coseno 6x} - \cancel{\coseno 12x} + \coseno 4x + \cancel{\coseno 12x} + \coseno 4x - \cancel{\coseno 6x}}{2} \\
+                  & = \frac{2\coseno 4x}{2}                                                                                                       \\
+                  & = \coseno 4x
+            \end{aligned}
+        \]
+
+    \end{desarrollo}
+
+    \textbf{Respuesta: E}
+
+\end{sol}

@@ -1,0 +1,134 @@
+\pregunta{Problema}
+
+Los ángulos $B$ y $C$ del trapezoide $ABCD$ suman $270^{\circ}$.
+Si $AB = 6$ y $CD = 8$, calcule la longitud del segmento que une los puntos medios de las diagonales.
+
+\begin{alternativas}
+    \item 6
+    \item 4
+    \item 7
+    \item 3
+    \item 5
+\end{alternativas}
+
+\begin{sol}
+    \begin{desarrollo}
+        \item \textbf{Relación angular.} \\
+        En todo cuadrilátero convexo se cumple:
+        \[
+            \measuredangle A + \measuredangle B + \measuredangle C + \measuredangle D = 360^\circ.
+        \]
+        Dado que $\measuredangle B + \measuredangle C = 270^\circ$, resulta:
+        \[
+            \measuredangle A + \measuredangle D = 90^\circ.
+        \]
+
+        \item \textbf{Perpendicularidad de lados opuestos.} \\
+        El giro total desde el lado $AB$ hasta el lado $CD$ es:
+        \[
+            (180^\circ - \measuredangle B) + (180^\circ - \measuredangle C)
+            = 360^\circ - (\measuredangle B + \measuredangle C)
+            = 90^\circ.
+        \]
+        Por tanto, se concluye que:
+        \[
+            AB \perp CD.
+        \]
+
+        \item \textbf{Construcción auxiliar.} \\
+        Trasladamos el segmento $CD$ al punto $B$, obteniendo un punto $E$ tal que:
+        \[
+            BE \parallel CD \quad \text{y} \quad BE = CD = 8.
+        \]
+        Entonces, el triángulo $ABE$ es rectángulo en $B$, con:
+        \[
+            AB = 6, \quad BE = 8.
+        \]
+
+        \begin{center}
+            \begin{tikzpicture}[
+                    scale=0.8,
+                    every node/.style={font=\small},
+                    thick
+                ]
+
+                % Colores personalizados (puedes mover esto al preámbulo si quieres)
+                \definecolor{lado}{HTML}{5DADE2}      % azul suave
+                \definecolor{diag}{HTML}{E74C3C}      % rojo
+                \definecolor{medio}{HTML}{27AE60}     % verde
+                \definecolor{aux}{HTML}{F57927}       % naranja
+
+                \coordinate (A) at (0,0);
+                \coordinate (B) at (6,0);
+                \coordinate (C) at (9,3);
+                \coordinate (D) at (9,11);
+                \coordinate (E) at (6,8);
+
+                % Cuadrilátero
+                \draw[lado] (A) -- (B) -- (C) -- (D) -- cycle;
+
+                % Diagonales
+                \draw[diag, dashed] (A) -- (C);
+                \draw[diag, dashed] (B) -- (D);
+
+                % Puntos medios
+                \coordinate (M) at ($(A)!0.5!(C)$);
+                \coordinate (N) at ($(B)!0.5!(D)$);
+
+                \fill[medio] (M) circle (2.5pt) node[left] {$M$};
+                \fill[medio] (N) circle (2.5pt) node[right] {$N$};
+
+                % Segmento MN
+                \draw[medio, very thick] (M) -- (N) node[midway, right] {$MN$};
+
+                % Construcción auxiliar
+                \draw[aux] (B) -- (E) node[midway, left] {$8$};
+                \draw[aux, dashed] (E) -- (D);
+
+                % Etiquetas
+                \node[below] at (A) {$A$};
+                \node[below] at (B) {$B$};
+                \node[right] at (C) {$C$};
+                \node[above] at (D) {$D$};
+                \node[right] at (E) {$E$};
+
+                % Longitud AB
+                \draw[lado] (A) -- (B) node[midway, below] {$6$};
+
+                % Ángulo recto
+                \draw (5.7,0.3) -- (5.7,0.8) -- (5.2,0.8);
+
+            \end{tikzpicture}
+        \end{center}
+
+        \item \textbf{Cálculo de la hipotenusa.} \\
+        Aplicando el teorema de Pitágoras en el triángulo rectángulo $ABE$:
+        \[
+            AE = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = 10.
+        \]
+
+        \item \textbf{Relación con el segmento buscado.}
+
+        \begin{mybox}{Segmento medio de diagonales}{puntos_medios}
+            En todo cuadrilátero, el segmento que une los puntos medios de las diagonales es paralelo al vector diferencia de dos lados opuestos y su longitud es la mitad de dicha diferencia.
+
+            En particular, si dos lados opuestos son perpendiculares, este segmento mide la mitad de la hipotenusa del triángulo rectángulo formado al trasladar uno de ellos.
+            \[
+                \vec{MN} = \frac{1}{2}(\vec{AB} + \vec{DC})
+            \]
+            \[
+                MN = \frac{1}{2}\sqrt{AB^2 + CD^2} \quad (\text{si } AB \perp CD)
+            \]
+        \end{mybox}
+
+        En este caso:
+        \[
+            MN = \frac{AE}{2} = \frac{10}{2} = 5.
+        \]
+    \end{desarrollo}
+
+    Por tanto, la longitud pedida es $\boxed{5}$.
+
+    \textbf{Respuesta:} \textbf{E}.
+
+\end{sol}

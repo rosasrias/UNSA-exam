@@ -1,0 +1,92 @@
+\pregunta
+La ecuación de la curva
+
+\begin{center}
+    \begin{tikzpicture}
+        \begin{axis}[
+                axis lines=middle,
+                xmin=-0.6, xmax=0.6,
+                ymin=-0.5, ymax=0.5,
+                xtick={-0.5,0.5},
+                xticklabels={$-\frac{1}{2}$,$\frac{1}{2}$},
+                ytick={-pi/8, pi/8},
+                yticklabels={$-\frac{\pi}{8}$,$\frac{\pi}{8}$},
+                samples=200,
+                domain=-0.5:0.5,
+                clip=false,
+                declare function={f(\x) = (1/4)*(acos(2*\x)*pi/180) - pi/8;},
+            ]
+
+            \addplot[thick] {f(x)};
+
+            \addplot[only marks, mark=*, mark options={fill=black}] coordinates {(-0.5, pi/8) (0.5, -pi/8)};
+
+            \draw[dashed, gray] (axis cs:-0.5,0) -- (axis cs:-0.5, pi/8);
+            \draw[dashed, gray] (axis cs:0, pi/8) -- (axis cs:-0.5, pi/8);
+            \draw[dashed, gray] (axis cs:0.5,0) -- (axis cs:0.5, -pi/8);
+            \draw[dashed, gray] (axis cs:0, -pi/8) -- (axis cs:0.5, -pi/8);
+
+        \end{axis}
+    \end{tikzpicture}
+\end{center}
+
+es:
+
+\begin{alternativas}
+    \item $y = 2 \arccos(2x) - \frac{\pi}{8}$
+    \item $y = \frac{1}{2} \arccos (4x) - \frac{\pi}{4}$
+    \item $y = \frac{1}{4} \arccos \left(\frac{x}{2}\right) - \frac{\pi}{4}$
+    \item $y = \frac{1}{4} \arccos (2x) - \frac{\pi}{8}$
+    \item $y = 4 \arccos (4x) + \frac{\pi}{8}$
+\end{alternativas}
+
+\begin{sol}
+
+    Buscamos la ecuación de la curva mostrada.
+
+    \begin{desarrollo}
+
+        \item Observamos los extremos:
+        \[
+            \left(-\tfrac{1}{2}, \tfrac{\pi}{8}\right)
+            \quad \text{y} \quad
+            \left(\tfrac{1}{2}, -\tfrac{\pi}{8}\right)
+        \]
+
+        \item Forma general:
+        \[
+            y = a \arccos(bx) + c
+        \]
+
+        \item Dominio:
+        \[
+            b = 2
+        \]
+
+        \item Modelo:
+        \[
+            y = a \arccos(2x) + c
+        \]
+
+        \item Sistema:
+        \[
+            \tfrac{\pi}{8} = a\pi + c
+            \quad,\quad
+            -\tfrac{\pi}{8} = c
+        \]
+
+        \item Resolviendo:
+        \[
+            a = \tfrac{1}{4}
+        \]
+
+        \item Resultado:
+        \[
+            y = \tfrac{1}{4} \arccos(2x) - \tfrac{\pi}{8}
+        \]
+
+    \end{desarrollo}
+
+    \textbf{Respuesta: D}
+
+\end{sol}

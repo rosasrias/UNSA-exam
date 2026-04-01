@@ -1,0 +1,67 @@
+\newpage
+\pregunta
+
+Dadas las funciones
+\[
+    f(x) = 2^{x-3} \quad \text{y} \quad g(x) = 27 \left(\frac{1}{3}\right)^x
+\]
+
+Halle todos los valores de $x$ donde $f(x) \leq g(x)$
+
+\begin{alternativas}
+    \item $x \leq 1$
+    \item $x \leq 0$
+    \item $x \geq 0$
+    \item $x \geq 3$
+    \item $x \leq 3$
+\end{alternativas}
+
+\begin{sol}
+    \begin{mybox}{Propiedad de la función exponencial}{exponencial}
+        Si \(a > 1\), la función \(f(x) = a^x\) es estrictamente creciente. Por lo tanto:
+        \[
+            a^m \leq a^n \quad \Longleftrightarrow \quad m \leq n
+        \]
+        En particular, para cualquier base \(a > 1\) se cumple que \(a^t \leq 1\) si y solo si \(t \leq 0\).
+    \end{mybox}
+    \begin{desarrollo}
+        \item Simplificamos \(g(x)\):
+        \[
+            g(x) = 27 \left(\frac{1}{3}\right)^x = 3^3 \cdot 3^{-x} = 3^{3-x}
+        \]
+
+        \item La desigualdad \(f(x) \leq g(x)\) se convierte en:
+        \[
+            2^{x-3} \leq 3^{3-x}
+        \]
+
+        \item Reescribimos el lado derecho:
+        \[
+            3^{3-x} = 3^{-(x-3)} = \frac{1}{3^{x-3}}
+        \]
+        Por tanto:
+        \[
+            2^{x-3} \leq \frac{1}{3^{x-3}}
+        \]
+
+        \item Multiplicamos ambos lados por \(3^{x-3} > 0\) (válido para todo \(x\) real):
+        \[
+            2^{x-3} \cdot 3^{x-3} \leq 1
+        \]
+        \[
+            (2 \cdot 3)^{x-3} \leq 1 \quad\Rightarrow\quad 6^{x-3} \leq 1
+        \]
+
+        \item Como la función exponencial \(6^t\) es creciente (\(6>1\)), tenemos:
+        \[
+            6^{x-3} \leq 6^0 \quad\Rightarrow\quad x-3 \leq 0 \quad\Rightarrow\quad x \leq 3
+        \]
+
+        \item Verificamos el caso de igualdad: \(x=3\) da \(f(3)=2^0=1\), \(g(3)=3^{0}=1\), se cumple.
+    \end{desarrollo}
+
+    Por tanto, los valores de \(x\) que satisfacen la desigualdad son \(\boxed{x \leq 3}\)
+
+    \textbf{Respuesta: E}
+
+\end{sol}

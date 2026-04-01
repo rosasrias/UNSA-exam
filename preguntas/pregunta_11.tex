@@ -1,0 +1,54 @@
+\pregunta
+Sean las funciones
+\[
+    \begin{aligned}
+        f(x) & = \frac{2x-1}{3} \\
+        g(x) & = x + 2
+    \end{aligned}
+\]
+
+Si $a \leq (g \circ f)(x) \leq b$, halle $b - a$ de manera que
+$(g \circ f)$ sea sobreyectiva en el dominio $[5,17]$.
+
+\begin{alternativas}
+    \item 2
+    \item 11
+    \item 8
+    \item -4
+    \item 0
+\end{alternativas}
+
+\begin{sol}
+    \begin{desarrollo}
+        \item Calculamos la función composición $(g \circ f)(x)$:
+        \[
+            (g \circ f)(x) = g(f(x)) = f(x) + 2 = \frac{2x-1}{3} + 2 = \frac{2x-1 + 6}{3} = \frac{2x+5}{3}
+        \]
+
+        \item La función resultante es lineal y creciente (pendiente $\frac{2}{3} > 0$). Por tanto, en el intervalo cerrado $[5,17]$ alcanza sus valores extremos en los extremos del dominio.
+
+        \begin{mybox}{Propiedad de funciones lineales}{lineal}
+            Si $h(x) = mx + n$ con $m > 0$, entonces $h$ es estrictamente creciente. En un intervalo $[p,q]$, el mínimo es $h(p)$ y el máximo es $h(q)$.
+        \end{mybox}
+
+        \item Evaluamos en los extremos:
+        \[
+            (g \circ f)(5) = \frac{2\cdot5 + 5}{3} = \frac{10+5}{3} = \frac{15}{3} = 5
+        \]
+        \[
+            (g \circ f)(17) = \frac{2\cdot17 + 5}{3} = \frac{34+5}{3} = \frac{39}{3} = 13
+        \]
+
+        \item Por lo tanto, la imagen de $(g \circ f)$ en el dominio $[5,17]$ es el intervalo $[5,13]$. Para que la función sea sobreyectiva (su imagen coincida con el intervalo $[a,b]$), tomamos $a = 5$ y $b = 13$.
+
+        \item Calculamos la diferencia:
+        \[
+            b - a = 13 - 5 = 8
+        \]
+    \end{desarrollo}
+
+    Por tanto, el valor de $b - a$ es $\boxed{8}$.
+
+    \textbf{Respuesta: C}
+
+\end{sol}
